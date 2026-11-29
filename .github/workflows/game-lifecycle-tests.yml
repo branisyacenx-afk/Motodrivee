@@ -1,0 +1,36 @@
+name: Game lifecycle regression tests
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "src/game/pauseOnFocusLoss.mjs"
+      - "src/game/pauseOnFocusLoss.d.mts"
+      - "src/components/game/GameScreen.tsx"
+      - "tests/game-lifecycle-pause.test.mjs"
+      - ".github/workflows/game-lifecycle-tests.yml"
+  push:
+    branches: [main]
+    paths:
+      - "src/game/pauseOnFocusLoss.mjs"
+      - "src/game/pauseOnFocusLoss.d.mts"
+      - "src/components/game/GameScreen.tsx"
+      - "tests/game-lifecycle-pause.test.mjs"
+      - ".github/workflows/game-lifecycle-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  lifecycle-tests:
+    name: Game lifecycle regression tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run lifecycle regression tests
+        run: node --test tests/game-lifecycle-pause.test.mjs
