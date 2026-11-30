@@ -25,6 +25,8 @@ jobs:
         run: npm ci
       - name: Gamepad input regression tests
         run: node --test tests/gamepad-input.test.mjs
+      - name: Gamepad connection status regression tests
+        run: node --test tests/gamepad-status.test.mjs
       - name: TypeScript typecheck
         run: npm run typecheck
       - name: ESLint
