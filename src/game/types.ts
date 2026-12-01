@@ -117,7 +117,7 @@ export interface HudSnapshot {
   nearFuelStation: boolean;
   nearRepairShop: boolean;
   nearPoliceZone: boolean;
-  policeSpeeding: boolean;
+  policeSpeedWarning: boolean;
   order: OrderHud | null;
   offer: OfferHud | null;
   turn: { direction: 'left' | 'right' | 'straight' | 'uturn'; distance: number; target: 'pickup' | 'dropoff' } | null;
