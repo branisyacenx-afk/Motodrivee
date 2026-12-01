@@ -1,0 +1,7 @@
+export declare const POLICE_SPEED_LIMIT_KMH: number;
+
+export declare function isPoliceSpeeding(
+  speedMetersPerSecond: number,
+  inPoliceZone: boolean,
+  speedLimitKmh?: number,
+): boolean;
