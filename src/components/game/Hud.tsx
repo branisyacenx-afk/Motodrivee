@@ -1,6 +1,7 @@
 import { Bike, Cloud, CloudFog, CloudRain, Gauge, Heart, Moon, Pause, Sun, Volume2, VolumeX, Wallet, Wind, ShieldAlert, AlertTriangle } from 'lucide-react';
 import { OfferCard, OrderCard, Toasts, TurnCard, GLASS_CARD } from '@/components/game/HudCards';
 import { formatMoney } from '@/lib/money';
+import { POLICE_SPEED_LIMIT_KMH } from '@/game/policeSpeedWarning.mjs';
 import type { GameEvent, HudSnapshot } from '@/game/types';
 
 export interface ToastItem extends GameEvent {
@@ -105,8 +106,14 @@ export function Hud({ hud, toasts, wallet, onAccept, onDecline, onRefuel, onRepa
         </div>
       </div>
 
-      {(criticalFuel || criticalHealth) && (
+      {(criticalFuel || criticalHealth || hud.policeSpeedWarning) && (
         <div className="mx-auto flex max-w-sm flex-wrap justify-center gap-2" role="status" aria-live="polite">
+          {hud.policeSpeedWarning && (
+            <div className="flex items-center gap-2 rounded-xl border border-red-300 bg-red-950/95 px-3 py-2 text-xs font-extrabold text-red-100 shadow-xl">
+              <ShieldAlert className="h-4 w-4 shrink-0 text-red-300" />
+              اقتربت من حد السرعة · خفّض إلى {POLICE_SPEED_LIMIT_KMH} كم/س لتجنب الغرامة
+            </div>
+          )}
           {criticalFuel && (
             <div className="flex items-center gap-2 rounded-xl border border-amber-300 bg-amber-950/95 px-3 py-2 text-xs font-extrabold text-amber-100 shadow-xl">
               <AlertTriangle className="h-4 w-4 shrink-0 text-amber-300" />
