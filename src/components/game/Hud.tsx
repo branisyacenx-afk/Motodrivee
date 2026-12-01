@@ -106,12 +106,12 @@ export function Hud({ hud, toasts, wallet, onAccept, onDecline, onRefuel, onRepa
         </div>
       </div>
 
-      {(criticalFuel || criticalHealth || hud.policeSpeeding) && (
+      {(criticalFuel || criticalHealth || hud.policeSpeedWarning) && (
         <div className="mx-auto flex max-w-sm flex-wrap justify-center gap-2" role="status" aria-live="polite">
-          {hud.policeSpeeding && (
+          {hud.policeSpeedWarning && (
             <div className="flex items-center gap-2 rounded-xl border border-red-300 bg-red-950/95 px-3 py-2 text-xs font-extrabold text-red-100 shadow-xl">
               <ShieldAlert className="h-4 w-4 shrink-0 text-red-300" />
-              تجاوزت حد السرعة · خفّض إلى {POLICE_SPEED_LIMIT_KMH} كم/س لتجنب الغرامة
+              اقتربت من حد السرعة · خفّض إلى {POLICE_SPEED_LIMIT_KMH} كم/س لتجنب الغرامة
             </div>
           )}
           {criticalFuel && (
