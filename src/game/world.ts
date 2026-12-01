@@ -31,7 +31,7 @@ import type { SharedCity } from '@/lib/sharedCity';
 import { createSoundBoard, type Cue, type SoundBoard } from '@/game/audio';
 import type { Box, GameEvent, HudSnapshot, Layout, ShiftSummary, Vec2 } from '@/game/types';
 import { formatMoney } from '@/lib/money';
-import { isPoliceSpeeding } from '@/game/policeSpeedWarning.mjs';
+import { isPoliceSpeeding, POLICE_SPEED_WARNING_KMH } from '@/game/policeSpeedWarning.mjs';
 
 export interface WorldOptions {
   layout: Layout;
@@ -610,7 +610,7 @@ export class GameWorld {
       nearFuelStation: this.options.layout.fuelStations.some((point) => Math.hypot(point.x - bike.x, point.z - bike.z) < 13),
       nearRepairShop: this.options.layout.repairShops.some((point) => Math.hypot(point.x - bike.x, point.z - bike.z) < 14),
       nearPoliceZone,
-      policeSpeeding: isPoliceSpeeding(bike.speed, nearPoliceZone),
+      policeSpeedWarning: isPoliceSpeeding(bike.speed, nearPoliceZone, POLICE_SPEED_WARNING_KMH),
       order:
         order && target
           ? {
