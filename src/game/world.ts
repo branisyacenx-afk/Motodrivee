@@ -31,6 +31,7 @@ import type { SharedCity } from '@/lib/sharedCity';
 import { createSoundBoard, type Cue, type SoundBoard } from '@/game/audio';
 import type { Box, GameEvent, HudSnapshot, Layout, ShiftSummary, Vec2 } from '@/game/types';
 import { formatMoney } from '@/lib/money';
+import { isPoliceSpeeding } from '@/game/policeSpeedWarning.mjs';
 
 export interface WorldOptions {
   layout: Layout;
@@ -438,7 +439,7 @@ export class GameWorld {
 
   private checkPoliceEnforcement(): void {
     const zone = this.options.layout.policeZones.find((point) => Math.hypot(point.x - this.bike.x, point.z - this.bike.z) < 28);
-    if (!zone || this.time < this.policeFineReadyAt || this.bike.speed * 3.6 <= 60) return;
+    if (!zone || this.time < this.policeFineReadyAt || !isPoliceSpeeding(this.bike.speed, true)) return;
     this.policeFineReadyAt = this.time + 18;
     const fine = 150;
     if (this.wallet >= fine) {
@@ -583,6 +584,7 @@ export class GameWorld {
   private snapshot(): HudSnapshot {
     const { bike, order, offer } = this;
     const target = order ? activeTarget(order) : null;
+    const nearPoliceZone = this.options.layout.policeZones.some((point) => Math.hypot(point.x - bike.x, point.z - bike.z) < 28);
     let turn: HudSnapshot['turn'] = null;
     let targetDistance = 0;
 
@@ -607,7 +609,8 @@ export class GameWorld {
       fuel: Math.round(this.fuel),
       nearFuelStation: this.options.layout.fuelStations.some((point) => Math.hypot(point.x - bike.x, point.z - bike.z) < 13),
       nearRepairShop: this.options.layout.repairShops.some((point) => Math.hypot(point.x - bike.x, point.z - bike.z) < 14),
-      nearPoliceZone: this.options.layout.policeZones.some((point) => Math.hypot(point.x - bike.x, point.z - bike.z) < 28),
+      nearPoliceZone,
+      policeSpeeding: isPoliceSpeeding(bike.speed, nearPoliceZone),
       order:
         order && target
           ? {
