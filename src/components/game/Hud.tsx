@@ -1,6 +1,7 @@
 import { Bike, Cloud, CloudFog, CloudRain, Gauge, Heart, Moon, Pause, Sun, Volume2, VolumeX, Wallet, Wind, ShieldAlert, AlertTriangle } from 'lucide-react';
 import { OfferCard, OrderCard, Toasts, TurnCard, GLASS_CARD } from '@/components/game/HudCards';
 import { formatMoney } from '@/lib/money';
+import { clampHudPercent } from '@/game/hudMeter.mjs';
 import type { GameEvent, HudSnapshot } from '@/game/types';
 
 export interface ToastItem extends GameEvent {
@@ -54,6 +55,8 @@ export function Hud({ hud, toasts, wallet, onAccept, onDecline, onRefuel, onRepa
   const criticalHealth = hud.health <= 25;
   const lowFuel = hud.fuel < 25;
   const criticalFuel = hud.fuel <= 15;
+  const fuelPercent = clampHudPercent(hud.fuel);
+  const healthPercent = clampHudPercent(hud.health);
   const WeatherIcon = WEATHER_ICON[hud.weather];
   const isNight = hud.gameHour < 6 || hud.gameHour >= 19;
   return (
@@ -156,9 +159,9 @@ export function Hud({ hud, toasts, wallet, onAccept, onDecline, onRefuel, onRepa
       <div className={`${GLASS_CARD} pointer-events-none absolute bottom-[7.5rem] left-1/2 z-20 flex min-h-14 w-[min(92vw,36rem)] -translate-x-1/2 items-center justify-center gap-3 rounded-2xl px-4 py-3 text-xs font-extrabold tabular-nums shadow-xl sm:gap-6 sm:px-6 landscape:bottom-3 landscape:w-[min(42vw,36rem)] landscape:min-h-[4.5rem] landscape:gap-4 landscape:px-5 max-[600px]:bottom-[7.5rem] max-[600px]:landscape:bottom-3 max-[600px]:landscape:w-[min(42vw,36rem)]`}>
         <span className="flex items-center gap-1.5"><Gauge className="h-5 w-5 text-slate-500" />{hud.speedKmh} كم/س</span>
         <span className="h-4 w-px bg-slate-300" />
-        <span className="flex items-center gap-1.5" aria-label={'الوقود ' + hud.fuel + '%'}><span className={lowFuel ? 'font-extrabold text-brand-600' : 'font-extrabold text-amber-700'}>⛽</span><span className="w-10 overflow-hidden rounded-full bg-slate-200"><span className={lowFuel ? 'block h-1.5 rounded-full bg-brand-500' : 'block h-1.5 rounded-full bg-amber-500'} style={{ width: hud.fuel + '%' }} /></span><span>{hud.fuel}%</span></span>
+        <span className="flex items-center gap-1.5"><span className={lowFuel ? 'font-extrabold text-brand-600' : 'font-extrabold text-amber-700'} aria-hidden="true">⛽</span><span className="w-10 overflow-hidden rounded-full bg-slate-200" role="progressbar" aria-label="مستوى الوقود" aria-valuemin={0} aria-valuemax={100} aria-valuenow={fuelPercent} aria-valuetext={`${fuelPercent}%`}><span aria-hidden="true" className={lowFuel ? 'block h-1.5 rounded-full bg-brand-500' : 'block h-1.5 rounded-full bg-amber-500'} style={{ width: `${fuelPercent}%` }} /></span><span>{fuelPercent}%</span></span>
         <span className="h-4 w-px bg-slate-300" />
-        <span className="flex items-center gap-1.5"><Heart className={`h-5 w-5 ${lowHealth ? 'text-brand-500' : 'text-emerald-600'}`} /><span className="w-10 overflow-hidden rounded-full bg-slate-200"><span className={`block h-1.5 rounded-full ${lowHealth ? 'bg-brand-500' : 'bg-emerald-500'}`} style={{ width: `${hud.health}%` }} /></span><span>{hud.health}%</span></span>
+        <span className="flex items-center gap-1.5"><Heart aria-hidden="true" className={`h-5 w-5 ${lowHealth ? 'text-brand-500' : 'text-emerald-600'}`} /><span className="w-10 overflow-hidden rounded-full bg-slate-200" role="progressbar" aria-label="حالة الدراجة" aria-valuemin={0} aria-valuemax={100} aria-valuenow={healthPercent} aria-valuetext={`${healthPercent}%`}><span aria-hidden="true" className={`block h-1.5 rounded-full ${lowHealth ? 'bg-brand-500' : 'bg-emerald-500'}`} style={{ width: `${healthPercent}%` }} /></span><span>{healthPercent}%</span></span>
       </div>
     </div>
   );
