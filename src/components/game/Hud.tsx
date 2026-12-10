@@ -114,13 +114,13 @@ export function Hud({ hud, toasts, wallet, onAccept, onDecline, onRefuel, onRepa
           {criticalFuel && (
             <div className="flex items-center gap-2 rounded-xl border border-amber-300 bg-amber-950/95 px-3 py-2 text-xs font-extrabold text-amber-100 shadow-xl">
               <AlertTriangle className="h-4 w-4 shrink-0 text-amber-300" />
-              الوقود حرج · {hud.fuel}% — ابحث عن محطة
+              الوقود حرج · {fuelPercent}% — ابحث عن محطة
             </div>
           )}
           {criticalHealth && (
             <div className="flex items-center gap-2 rounded-xl border border-red-300 bg-red-950/95 px-3 py-2 text-xs font-extrabold text-red-100 shadow-xl">
               <Heart className="h-4 w-4 shrink-0 text-red-300" />
-              حالة الدراجة حرجة · {hud.health}% — توجّه إلى ورشة
+              حالة الدراجة حرجة · {healthPercent}% — توجّه إلى ورشة
             </div>
           )}
         </div>
