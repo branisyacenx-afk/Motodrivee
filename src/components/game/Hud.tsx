@@ -1,4 +1,6 @@
-import { Bike, Cloud, CloudFog, CloudRain, Gauge, Heart, Moon, Pause, Sun, Volume2, VolumeX, Wallet, Wind, ShieldAlert, AlertTriangle } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Bike, Cloud, CloudFog, CloudRain, Gamepad2, Gauge, Heart, Moon, Pause, Sun, Volume2, VolumeX, Wallet, Wind, ShieldAlert, AlertTriangle } from 'lucide-react';
+import { bindGamepadStatus } from '@/game/gamepadStatus.mjs';
 import { OfferCard, OrderCard, Toasts, TurnCard, GLASS_CARD } from '@/components/game/HudCards';
 import { formatMoney } from '@/lib/money';
 import { clampHudPercent, formatHudSpeed } from '@/game/hudMeter.mjs';
@@ -51,6 +53,10 @@ const LINK_LABEL: Record<HudSnapshot['link'], string> = {
 };
 
 export function Hud({ hud, toasts, wallet, onAccept, onDecline, onRefuel, onRepair, onPause, onDismissToast, muted, onToggleMute }: HudProps) {
+  const [gamepadConnected, setGamepadConnected] = useState(false);
+
+  useEffect(() => bindGamepadStatus(setGamepadConnected), []);
+
   const lowHealth = hud.health < 35;
   const criticalHealth = hud.health <= 25;
   const lowFuel = hud.fuel < 25;
@@ -70,6 +76,12 @@ export function Hud({ hud, toasts, wallet, onAccept, onDecline, onRefuel, onRepa
           <span className="text-sm font-extrabold sm:text-base">
             سويفت <span className="text-brand-500">دروب</span>
           </span>
+          {gamepadConnected && (
+            <span role="status" aria-label="يد تحكم متصلة" className="mr-1 flex shrink-0 items-center gap-1 rounded-full bg-emerald-50 px-2 py-1 text-[10px] font-extrabold text-emerald-700">
+              <Gamepad2 className="h-3.5 w-3.5" aria-hidden="true" />
+              <span className="hidden sm:inline">يد تحكم</span>
+            </span>
+          )}
           <span className="mr-1 hidden items-center gap-1.5 border-r border-slate-200 pr-2 text-xs font-bold text-slate-600 sm:flex">
             <span className={`h-2 w-2 rounded-full ${LINK_DOT[hud.link]}`} />
             {LINK_LABEL[hud.link]} · {hud.players} لاعب
