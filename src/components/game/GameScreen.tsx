@@ -7,6 +7,7 @@ import { TouchControls } from '@/components/game/TouchControls';
 import { createCityLayout } from '@/game/city/layout';
 import { getBikeStats, PAINTS } from '@/game/config';
 import { createInputController, type TouchControl } from '@/game/input';
+import { bindPauseOnFocusLoss } from '@/game/pauseOnFocusLoss.mjs';
 import { GameWorld } from '@/game/world';
 import type { GameEvent, HudSnapshot, ShiftSummary } from '@/game/types';
 import { connectSharedCity, createRiderId } from '@/lib/sharedCity';
@@ -135,13 +136,7 @@ export function GameScreen({ profile, onFinish, onDelivery, onSpend }: GameScree
     worldRef.current?.setMuted(muted);
   }, [muted]);
 
-  useEffect(() => {
-    const pauseWhenHidden = () => {
-      if (document.visibilityState !== 'visible') setPaused(true);
-    };
-    document.addEventListener('visibilitychange', pauseWhenHidden);
-    return () => document.removeEventListener('visibilitychange', pauseWhenHidden);
-  }, []);
+  useEffect(() => bindPauseOnFocusLoss(() => setPaused(true)), []);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
