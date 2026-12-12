@@ -36,3 +36,18 @@ test('prevents negative or non-finite speed values from appearing in the HUD', (
   assert.equal(formatHudSpeed(Number.POSITIVE_INFINITY), 0);
   assert.equal(formatHudSpeed(Number.NEGATIVE_INFINITY), 0);
 });
+
+test('formats valid game clock values as a two-digit time', () => {
+  assert.equal(formatHudTime(7, 5), '07:05');
+  assert.equal(formatHudTime(19, 42), '19:42');
+});
+
+test('clamps out-of-range game clock values without wrapping the day', () => {
+  assert.equal(formatHudTime(-4, -2), '00:00');
+  assert.equal(formatHudTime(28, 75), '23:59');
+});
+
+test('uses a safe midnight fallback for non-finite clock values', () => {
+  assert.equal(formatHudTime(Number.NaN, Number.POSITIVE_INFINITY), '00:00');
+  assert.equal(formatHudTime(Number.NEGATIVE_INFINITY, Number.NaN), '00:00');
+});
