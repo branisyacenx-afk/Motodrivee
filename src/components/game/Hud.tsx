@@ -1,7 +1,7 @@
 import { Bike, Cloud, CloudFog, CloudRain, Gauge, Heart, Moon, Pause, Sun, Volume2, VolumeX, Wallet, Wind, ShieldAlert, AlertTriangle } from 'lucide-react';
 import { OfferCard, OrderCard, Toasts, TurnCard, GLASS_CARD } from '@/components/game/HudCards';
 import { formatMoney } from '@/lib/money';
-import { clampHudPercent, formatHudSpeed } from '@/game/hudMeter.mjs';
+import { clampHudPercent, formatHudSpeed, formatHudTime } from '@/game/hudMeter.mjs';
 import type { GameEvent, HudSnapshot } from '@/game/types';
 
 export interface ToastItem extends GameEvent {
@@ -98,7 +98,7 @@ export function Hud({ hud, toasts, wallet, onAccept, onDecline, onRefuel, onRepa
       <div className={`${GLASS_CARD} pointer-events-auto absolute left-3 top-[17rem] z-30 flex flex-col gap-2 px-3 py-2.5 text-xs font-bold shadow-lg landscape:left-4 landscape:top-[calc(0.75rem+clamp(7rem,32vh,11rem)+0.75rem)] max-[600px]:left-2 max-[600px]:top-[17rem] max-[600px]:landscape:top-[calc(0.75rem+clamp(7rem,32vh,11rem)+0.75rem)]`} aria-label="الوقت والطقس ورصيد اللاعب">
         <div className="flex items-center gap-2 whitespace-nowrap">
           {isNight ? <Moon className="h-4 w-4 text-indigo-500" /> : <Sun className="h-4 w-4 text-amber-500" />}
-          <span className="tabular-nums">{String(hud.gameHour).padStart(2, '0')}:{String(hud.gameMinute).padStart(2, '0')}</span>
+          <span className="tabular-nums">{formatHudTime(hud.gameHour, hud.gameMinute)}</span>
           <span className="h-3 w-px bg-slate-300" />
           <WeatherIcon className="h-4 w-4 text-sky-600" />
           <span>{WEATHER_LABEL[hud.weather]}</span>
